@@ -43,30 +43,60 @@
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 </head>
 <body class="min-h-screen text-gray-800 flex flex-col justify-between items-center relative overflow-x-hidden">
+<style>
+  @keyframes glitterTwinkle {
+    0%, 100% {
+      opacity: 0.35;
+      transform: scale(0.8) rotate(0deg);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.25) rotate(18deg);
+    }
+  }
+
+  .glitter-sparkle {
+    animation: glitterTwinkle 2.4s ease-in-out infinite;
+  }
+</style>
+
 <div id="maintenanceOverlay" class="fixed inset-0 z-[9999] flex items-center justify-center bg-gradient-to-br from-rose-200 via-pink-200 to-rose-300 p-6 overflow-hidden">
-  <!-- Hạt trang trí xung quanh -->
+  <!-- Lớp kim tuyến lấp lánh và họa tiết xung quanh -->
   <div class="pointer-events-none absolute inset-0">
-    <span class="absolute top-[16%] left-[22%] text-2xl text-white/90 drop-shadow">✦</span>
-    <span class="absolute top-[22%] right-[20%] text-3xl text-white/85">♡</span>
-    <span class="absolute bottom-[22%] left-[18%] text-2xl text-white/85">♡</span>
-    <span class="absolute bottom-[18%] right-[24%] text-2xl text-white/90 drop-shadow">✦</span>
-    <span class="absolute top-[52%] left-[12%] text-xl text-white/90">✦</span>
-    <span class="absolute top-[48%] right-[13%] text-2xl text-white/80">♡</span>
+    <!-- Trái tim & ngôi sao lớn -->
+    <span class="glitter-sparkle absolute top-[14%] left-[20%] text-3xl text-white drop-shadow" style="animation-delay: 0s;">✦</span>
+    <span class="glitter-sparkle absolute top-[20%] right-[18%] text-4xl text-white/90 drop-shadow" style="animation-delay: 0.5s;">♡</span>
+    <span class="glitter-sparkle absolute bottom-[20%] left-[16%] text-3xl text-white/90 drop-shadow" style="animation-delay: 1s;">♡</span>
+    <span class="glitter-sparkle absolute bottom-[16%] right-[22%] text-3xl text-white drop-shadow" style="animation-delay: 1.4s;">✦</span>
+
+    <!-- Hạt kim tuyến lấp lánh rải rác -->
+    <span class="glitter-sparkle absolute top-[10%] left-[38%] h-2.5 w-2.5 rounded-full bg-amber-200 shadow-[0_0_8px_#fde68a]" style="animation-delay: 0.2s;"></span>
+    <span class="glitter-sparkle absolute top-[12%] right-[35%] h-3 w-3 rotate-45 bg-white shadow-[0_0_10px_#ffffff]" style="animation-delay: 0.8s;"></span>
+    <span class="glitter-sparkle absolute top-[28%] left-[11%] h-2.5 w-2.5 rounded-full bg-rose-100 shadow-[0_0_8px_#ffe4e6]" style="animation-delay: 1.1s;"></span>
+    <span class="glitter-sparkle absolute top-[34%] right-[10%] h-2.5 w-2.5 rounded-full bg-amber-100 shadow-[0_0_8px_#fef3c7]" style="animation-delay: 0.4s;"></span>
+    <span class="glitter-sparkle absolute top-[48%] left-[8%] text-xl text-amber-100 drop-shadow" style="animation-delay: 1.6s;">✦</span>
+    <span class="glitter-sparkle absolute top-[52%] right-[9%] text-xl text-rose-100 drop-shadow" style="animation-delay: 0.7s;">✦</span>
+    <span class="glitter-sparkle absolute bottom-[28%] left-[28%] h-2 w-2 rotate-45 bg-amber-200 shadow-[0_0_8px_#fde68a]" style="animation-delay: 1.3s;"></span>
+    <span class="glitter-sparkle absolute bottom-[26%] right-[30%] h-2.5 w-2.5 rounded-full bg-white shadow-[0_0_9px_#ffffff]" style="animation-delay: 0.3s;"></span>
+    <span class="glitter-sparkle absolute bottom-[11%] left-[42%] h-3 w-3 rounded-full bg-pink-100 shadow-[0_0_8px_#fce7f3]" style="animation-delay: 1.7s;"></span>
+    <span class="glitter-sparkle absolute bottom-[10%] right-[40%] h-2 w-2 rotate-45 bg-amber-100 shadow-[0_0_8px_#fef3c7]" style="animation-delay: 0.9s;"></span>
+    <span class="glitter-sparkle absolute top-[18%] left-[56%] h-2 w-2 rounded-full bg-purple-100 shadow-[0_0_8px_#f3e8ff]" style="animation-delay: 1.5s;"></span>
+    <span class="glitter-sparkle absolute bottom-[16%] left-[10%] h-2 w-2 rounded-full bg-sky-100 shadow-[0_0_8px_#e0f2fe]" style="animation-delay: 0.6s;"></span>
   </div>
 
   <!-- Khung thông báo chính giữa màn hình -->
-  <div class="relative z-10 w-full max-w-lg rounded-[32px] border-2 border-rose-300 bg-white px-10 py-11 text-center shadow-[0_24px_60px_rgba(225,29,72,0.22)]">
-    <div class="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-tr from-rose-400 to-pink-300 text-white shadow-lg">
+  <div class="relative z-10 w-full max-w-xl rounded-[32px] border-2 border-rose-300 bg-white px-10 py-12 text-center shadow-[0_24px_60px_rgba(225,29,72,0.22)]">
+    <div class="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-tr from-rose-400 to-pink-300 text-white shadow-lg">
       <svg class="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
       </svg>
     </div>
 
-    <h1 class="mb-3 text-3xl font-extrabold tracking-tight text-rose-900">
+    <h1 class="mb-4 text-4xl sm:text-5xl font-extrabold tracking-tight text-rose-900">
       Thông báo
     </h1>
 
-    <p class="text-lg font-medium leading-relaxed text-gray-700">
+    <p class="text-xl sm:text-2xl font-semibold leading-relaxed text-gray-700">
       Đang trong thời gian bảo trì xin vui lòng chờ đợi!
     </p>
   </div>
